@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Philippine Festivals Website - An educational showcase of Ati-Atihan, Sinulog, and MassKara festivals celebrating Filipino culture, faith, and community.">
+  <title>Philippine Festivals Website | Celebrating Culture, Faith, Color, and Tradition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER & NAVIGATION BAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="site-brand" title="Philippine Festivals Home">
+        <img src="images/logo-sun.svg" alt="Philippine Sun Logo" class="brand-icon" width="44" height="44">
+        <div class="brand-text-wrap">
+          <span class="brand-title">Philippine Festivals</span>
+          <span class="brand-subtitle">BSIT Student Project</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="ati-atihan.html" class="nav-link">Ati-Atihan</a></li>
+          <li><a href="sinulog.html" class="nav-link">Sinulog</a></li>
+          <li><a href="masskara.html" class="nav-link">MassKara</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero-home" aria-labelledby="home-hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge-pill">
+            <span>🎉</span>
+            <span>Showcase of Philippine Cultural Heritage</span>
+          </div>
+          <h1 id="home-hero-title" class="hero-main-title">
+            Philippine <span>Festivals</span>
+          </h1>
+          <p class="hero-subtitle">
+            Celebrating Culture, Faith, Color, and Tradition Across Luzon, Visayas, and Mindanao
+          </p>
+          <p class="hero-description">
+            The Philippines is world-renowned for its colorful, high-spirited festivals (locally known as <em>fiestas</em>). Spanning the three major island groups of Luzon, Visayas, and Mindanao, these vibrant celebrations reflect Filipino history, deep religious faith, artistic creativity, resilience, and warm community solidarity.
+          </p>
+          <div class="hero-actions">
+            <a href="#featured" class="btn btn-primary">Explore Featured Festivals</a>
+            <a href="#regions" class="btn btn-outline-light">Regional Landscape</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-card">
+            <img src="images/sinulog-real.jpg" alt="Sinulog Festival Queen with Santo Niño in Cebu City" class="hero-visual-img" width="400" height="240">
+            <p class="hero-visual-caption">Experience the Heart of Philippine Fiesta Spirit</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. REGIONAL LANDSCAPE (LUZON, VISAYAS, MINDANAO) -->
+    <section id="regions" class="section section-light" aria-labelledby="regions-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Nationwide Heritage</span>
+          <h2 id="regions-title" class="section-title">Festivals Across the Philippines</h2>
+          <p class="section-subtitle">
+            From the highlands of Luzon to the seas of Visayas and the bountiful lands of Mindanao, discover how festivals thrive across all three major island groups.
+          </p>
+        </div>
+
+        <div class="island-groups-grid">
+          
+          <!-- Luzon Card -->
+          <article class="island-card island-card-luzon">
+            <span class="island-badge island-badge-luzon">🏔️ Luzon Island Group</span>
+            <h3 class="island-title">Luzon Festivals</h3>
+            <p class="island-desc">
+              Celebrated for cool highland flower parades, colorful harvest decorations made of edible kiping, historical religious reenactments, and world-class giant lantern spectacles.
+            </p>
+            <ul class="island-festival-list">
+              <li class="island-festival-item">
+                <span class="island-festival-name">Panagbenga Festival</span>
+                <span class="island-festival-loc">Baguio City (Feb)</span>
+              </li>
+              <li class="island-festival-item">
+                <span class="island-festival-name">Pahiyas Festival</span>
+                <span class="island-festival-loc">Lucban, Quezon (May)</span>
+              </li>
+              <li class="island-festival-item">
+                <span class="island-festival-name">Giant Lantern Festival</span>
+                <span class="island-festival-loc">San Fernando, Pampanga (Dec)</span>
+              </li>
+              <li class="island-festival-item">
+                <span class="island-festival-name">Moriones Festival</span>
+                <span class="island-festival-loc">Marinduque (Holy Week)</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Visayas Card (Featured) -->
+          <article class="island-card island-card-visayas">
+            <span class="island-badge island-badge-visayas">⭐ Visayas (Featured Triad)</span>
+            <h3 class="island-title">Visayas Festivals</h3>
+            <p class="island-desc">
+              The epic center of Philippine street dancing, featuring the nation's iconic "Big Three" religious and cultural festivals celebrated with live drumbeats and world-famous pageantry.
+            </p>
+            <ul class="island-festival-list">
+              <li class="island-festival-item">
+                <span class="island-festival-name">Ati-Atihan Festival <span class="island-featured-tag">Featured</span></span>
+                <span class="island-festival-loc">Kalibo, Aklan (Jan)</span>
+              </li>
+              <li class="island-festival-item">
+                <span class="island-festival-name">Sinulog Festival <span class="island-featured-tag">Featured</span></span>
+                <span class="island-festival-loc">Cebu City (Jan)</span>
+              </li>
+              <li class="island-festival-item">
+                <span class="island-festival-name">MassKara Festival <span class="island-featured-tag">Featured</span></span>
+                <span class="island-festival-loc">Bacolod City (Oct)</span>
+              </li>
+              <li class="island-festival-item">
+                <span class="island-festival-name">Dinagyang Festival</span>
+                <span class="island-festival-loc">Iloilo City (Jan)</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Mindanao Card -->
+          <article class="island-card island-card-mindanao">
+            <span class="island-badge island-badge-mindanao">🌴 Mindanao Island Group</span>
+            <h3 class="island-title">Mindanao Festivals</h3>
+            <p class="island-desc">
+              Rich in indigenous culture, bountiful fruit and agricultural thanksgiving, colorful vinta regattas, and celebrations honoring peace and cultural harmony among diverse tribes.
+            </p>
+            <ul class="island-festival-list">
+              <li class="island-festival-item">
+                <span class="island-festival-name">Kadayawan Festival</span>
+                <span class="island-festival-loc">Davao City (Aug)</span>
+              </li>
+              <li class="island-festival-item">
+                <span class="island-festival-name">Tuna Festival</span>
+                <span class="island-festival-loc">General Santos City (Sep)</span>
+              </li>
+              <li class="island-festival-item">
+                <span class="island-festival-name">Zamboanga Hermosa</span>
+                <span class="island-festival-loc">Zamboanga City (Oct)</span>
+              </li>
+              <li class="island-festival-item">
+                <span class="island-festival-name">Lanzones Festival</span>
+                <span class="island-festival-loc">Camiguin Island (Oct)</span>
+              </li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED IN-DEPTH FESTIVALS (ATI-ATIHAN, SINULOG, MASSKARA) -->
+    <section id="featured" class="section section-muted" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Curated In-Depth Spotlight</span>
+          <h2 id="featured-title" class="section-title">The Big Three Featured Festivals</h2>
+          <p class="section-subtitle">
+            Explore dedicated, comprehensive deep-dives into three of the most globally renowned cultural and religious festivals in the Philippines.
+          </p>
+        </div>
+
+        <div class="festival-cards-grid">
+          
+          <!-- Card 1: Ati-Atihan -->
+          <article class="festival-card">
+            <div class="festival-card-img-wrap">
+              <img src="images/ati-atihan-real.jpg" alt="Ati-Atihan Festival Tribal Dancers with Headdresses and Paint in Kalibo" class="festival-card-img" width="600" height="400">
+              <span class="card-location-tag">📍 Kalibo, Aklan</span>
+            </div>
+            <div class="festival-card-body">
+              <h3 class="card-festival-name">Ati-Atihan Festival</h3>
+              <p class="card-festival-schedule">Third Sunday of January</p>
+              <p class="card-festival-desc">
+                Known as "The Mother of All Philippine Festivals." Revered for its soot-painted tribal street dancers, vibrant indigenous headdresses, rhythmic drums, and energetic chants of <em>"Hala Bira!"</em> honoring the Santo Niño.
+              </p>
+              <div class="card-festival-footer">
+                <a href="ati-atihan.html" class="btn btn-card-ati" style="width: 100%;">Explore Ati-Atihan</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Sinulog -->
+          <article class="festival-card">
+            <div class="festival-card-img-wrap">
+              <img src="images/sinulog-real.jpg" alt="Sinulog Festival Queen holding Santo Niño in Cebu City" class="festival-card-img" width="600" height="400">
+              <span class="card-location-tag">📍 Cebu City</span>
+            </div>
+            <div class="festival-card-body">
+              <h3 class="card-festival-name">Sinulog Festival</h3>
+              <p class="card-festival-schedule">Third Sunday of January</p>
+              <p class="card-festival-desc">
+                Cebu's premier grand cultural and religious celebration. Celebrated with the iconic two-steps-forward, one-step-back water-current dance, elaborate royal costumes, trumpet beats, and joyful chants of <em>"Pit Señor!"</em>
+              </p>
+              <div class="card-festival-footer">
+                <a href="sinulog.html" class="btn btn-card-sinulog" style="width: 100%;">Explore Sinulog</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: MassKara -->
+          <article class="festival-card">
+            <div class="festival-card-img-wrap">
+              <img src="images/masskara-real.jpg" alt="MassKara Festival Dancers with Elaborate Smiling Masks in Bacolod" class="festival-card-img" width="600" height="400">
+              <span class="card-location-tag">📍 Bacolod City</span>
+            </div>
+            <div class="festival-card-body">
+              <h3 class="card-festival-name">MassKara Festival</h3>
+              <p class="card-festival-schedule">Fourth Sunday of October</p>
+              <p class="card-festival-desc">
+                Bacolod's world-famous "Festival of Smiles." Born out of resilience, featuring dazzling, hand-crafted smiling masks embellished with vibrant plumage, beads, sequins, and electrifying Latin-infused samba rhythms.
+              </p>
+              <div class="card-festival-footer">
+                <a href="masskara.html" class="btn btn-card-masskara" style="width: 100%;">Explore MassKara</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FESTIVAL COMPARISON TABLE SECTION -->
+    <section id="comparison" class="section section-light" aria-labelledby="comparison-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Side-by-Side Analysis</span>
+          <h2 id="comparison-title" class="section-title">Festival Comparison</h2>
+          <p class="section-subtitle">
+            A comprehensive overview highlighting the unique locations, central themes, and signature features of each featured festival.
+          </p>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th scope="col">Festival</th>
+                  <th scope="col">Island Group & Location</th>
+                  <th scope="col">Main Theme</th>
+                  <th scope="col">Famous Signature Feature</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="table-festival-title">Ati-Atihan</span>
+                    <br>
+                    <span class="table-badge badge-ati">Mother of Philippine Festivals</span>
+                  </td>
+                  <td>Visayas &bull; Kalibo, Aklan</td>
+                  <td>Cultural and Religious Celebration</td>
+                  <td>Soot-painted tribal street dancers, indigenous feather headdresses & <em>"Hala Bira!"</em> chants</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="table-festival-title">Sinulog</span>
+                    <br>
+                    <span class="table-badge badge-sinulog">Grandest Fiesta in PH</span>
+                  </td>
+                  <td>Visayas &bull; Cebu City</td>
+                  <td>Religious and Cultural Devotion</td>
+                  <td>Forward-backward water-current dance rhythm & Santo Niño procession</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="table-festival-title">MassKara</span>
+                    <br>
+                    <span class="table-badge badge-masskara">Festival of Smiles</span>
+                  </td>
+                  <td>Visayas &bull; Bacolod City</td>
+                  <td>Resilience and Celebration of Happiness</td>
+                  <td>Handcrafted smiling masks adorned with vibrant feathers, beads & Latin beats</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FESTIVAL GALLERY SECTION (100% REAL PHOTOGRAPHY) -->
+    <section id="gallery" class="section section-muted" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Authentic Photographic Showcase</span>
+          <h2 id="gallery-title" class="section-title">Live Festival Action Gallery</h2>
+          <p class="section-subtitle">
+            Real action photographs capturing the live energy, costumes, rhythm, and devotion from actual festival events in the Philippines.
+          </p>
+        </div>
+
+        <div class="gallery-grid-6">
+          
+          <!-- Gallery Item 1: Real Photo -->
+          <article class="gallery-card">
+            <div class="gallery-visual-wrap">
+              <img src="images/ati-gallery-dancers.jpg" alt="Actual Ati-Atihan Celebration Tribal Dancers in Kalibo" class="gallery-img" width="500" height="350">
+            </div>
+            <div class="gallery-card-body">
+              <h3 class="gallery-item-title">Ati-Atihan Street Dancers</h3>
+              <p class="gallery-item-caption">
+                Actual tribal performers in Kalibo showcase energetic choreography with soot paint and hand-woven headgear.
+              </p>
+            </div>
+          </article>
+
+          <!-- Gallery Item 2: Real Photo -->
+          <article class="gallery-card">
+            <div class="gallery-visual-wrap">
+              <img src="images/sinulog-gallery-queen.jpg" alt="Actual Sinulog Festival Queen holding Santo Niño in Cebu" class="gallery-img" width="500" height="350">
+            </div>
+            <div class="gallery-card-body">
+              <h3 class="gallery-item-title">Sinulog Festival Queen</h3>
+              <p class="gallery-item-caption">
+                The festival queen in Cebu gracefully holding the revered Santo Niño image amidst grand royal pageantry.
+              </p>
+            </div>
+          </article>
+
+          <!-- Gallery Item 3: Real Photo -->
+          <article class="gallery-card">
+            <div class="gallery-visual-wrap">
+              <img src="images/masskara-gallery-mask.jpg" alt="Close-up of Real MassKara Smiling Mask with Feathers in Bacolod" class="gallery-img" width="500" height="350">
+            </div>
+            <div class="gallery-card-body">
+              <h3 class="gallery-item-title">MassKara Smiling Mask</h3>
+              <p class="gallery-item-caption">
+                Intricately handcrafted Bacolod smiling mask decorated with luminous plumage and sparkling rhinestones.
+              </p>
+            </div>
+          </article>
+
+          <!-- Gallery Item 4: Real Photo -->
+          <article class="gallery-card">
+            <div class="gallery-visual-wrap">
+              <img src="images/ati-gallery-drums.jpg" alt="Actual Ati-Atihan Percussion Ensemble and Drummers in Kalibo" class="gallery-img" width="500" height="350">
+            </div>
+            <div class="gallery-card-body">
+              <h3 class="gallery-item-title">Ati-Atihan Percussion Beat</h3>
+              <p class="gallery-item-caption">
+                Live snare and bass percussion ensembles driving the heartbeat of the Kalibo street dancing celebration.
+              </p>
+            </div>
+          </article>
+
+          <!-- Gallery Item 5: Real Photo -->
+          <article class="gallery-card">
+            <div class="gallery-visual-wrap">
+              <img src="images/sinulog-gallery-parade.jpg" alt="Actual Sinulog Grand Street Parade with Brass Bands in Cebu" class="gallery-img" width="500" height="350">
+            </div>
+            <div class="gallery-card-body">
+              <h3 class="gallery-item-title">Grand Sinulog Street Parade</h3>
+              <p class="gallery-item-caption">
+                Massive parade contingents, colorful banners, and live brass bands marching along the main avenues of Cebu City.
+              </p>
+            </div>
+          </article>
+
+          <!-- Gallery Item 6: Real Photo -->
+          <article class="gallery-card">
+            <div class="gallery-visual-wrap">
+              <img src="images/masskara-gallery-arena.jpg" alt="Actual MassKara Arena Dance Showdown in Bacolod Stadium" class="gallery-img" width="500" height="350">
+            </div>
+            <div class="gallery-card-body">
+              <h3 class="gallery-item-title">MassKara Arena Showdown</h3>
+              <p class="gallery-item-caption">
+                Dancers executing high-energy synchronized Latin routines during the Bacolod arena dance showdown.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-col">
+          <h3 class="footer-brand-title">Philippine Festivals</h3>
+          <p class="footer-brand-desc">
+            An educational web platform showcasing the nationwide cultural heritage, sacred traditions, and joyful spirit of Philippine festivals across Luzon, Visayas, and Mindanao.
+          </p>
+          <span class="student-project-badge">BSIT Student Project</span>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Featured Spotlights</h4>
+          <ul class="footer-links">
+            <li><a href="ati-atihan.html">Ati-Atihan Festival (Kalibo, Aklan)</a></li>
+            <li><a href="sinulog.html">Sinulog Festival (Cebu City)</a></li>
+            <li><a href="masskara.html">MassKara Festival (Bacolod City)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#regions">Festivals Across PH</a></li>
+            <li><a href="#featured">Featured Festivals</a></li>
+            <li><a href="#comparison">Comparison Table</a></li>
+            <li><a href="#gallery">Live Photo Gallery</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p><strong>Philippine Festivals Website</strong> &bull; Created for educational purposes.</p>
+        <p>Bachelor of Science in Information Technology (BSIT) &bull; Showcasing authentic Philippine cultural heritage & photography.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

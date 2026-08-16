@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <circle cx="50" cy="50" r="48" fill="#0b2545" stroke="#fcd116" stroke-width="3"/>
+  <!-- Philippine 8-Ray Golden Sun -->
+  <g fill="#fcd116" stroke="#f59e0b" stroke-width="0.8">
+    <!-- Center Disc -->
+    <circle cx="50" cy="50" r="15"/>
+    
+    <!-- 8 Main Rays (Each with 3 prongs) -->
+    <!-- Top (0 deg) -->
+    <path d="M 50 12 L 47 34 L 53 34 Z"/>
+    <path d="M 45 16 L 44 34 L 48 34 Z"/>
+    <path d="M 55 16 L 52 34 L 56 34 Z"/>
+    
+    <!-- Bottom (180 deg) -->
+    <path d="M 50 88 L 47 66 L 53 66 Z"/>
+    <path d="M 45 84 L 44 66 L 48 66 Z"/>
+    <path d="M 55 84 L 52 66 L 56 66 Z"/>
+    
+    <!-- Right (90 deg) -->
+    <path d="M 88 50 L 66 47 L 66 53 Z"/>
+    <path d="M 84 45 L 66 44 L 66 48 Z"/>
+    <path d="M 84 55 L 66 52 L 66 56 Z"/>
+    
+    <!-- Left (270 deg) -->
+    <path d="M 12 50 L 34 47 L 34 53 Z"/>
+    <path d="M 16 45 L 34 44 L 34 48 Z"/>
+    <path d="M 16 55 L 34 52 L 34 56 Z"/>
+    
+    <!-- Top-Right (45 deg) -->
+    <g transform="rotate(45 50 50)">
+      <path d="M 50 12 L 47 34 L 53 34 Z"/>
+      <path d="M 45 16 L 44 34 L 48 34 Z"/>
+      <path d="M 55 16 L 52 34 L 56 34 Z"/>
+    </g>
+    
+    <!-- Bottom-Right (135 deg) -->
+    <g transform="rotate(135 50 50)">
+      <path d="M 50 12 L 47 34 L 53 34 Z"/>
+      <path d="M 45 16 L 44 34 L 48 34 Z"/>
+      <path d="M 55 16 L 52 34 L 56 34 Z"/>
+    </g>
+    
+    <!-- Bottom-Left (225 deg) -->
+    <g transform="rotate(225 50 50)">
+      <path d="M 50 12 L 47 34 L 53 34 Z"/>
+      <path d="M 45 16 L 44 34 L 48 34 Z"/>
+      <path d="M 55 16 L 52 34 L 56 34 Z"/>
+    </g>
+    
+    <!-- Top-Left (315 deg) -->
+    <g transform="rotate(315 50 50)">
+      <path d="M 50 12 L 47 34 L 53 34 Z"/>
+      <path d="M 45 16 L 44 34 L 48 34 Z"/>
+      <path d="M 55 16 L 52 34 L 56 34 Z"/>
+    </g>
+  </g>
+  
+  <!-- 3 Stars -->
+  <polygon points="50,22 52,26 56,26 53,29 54,33 50,31 46,33 47,29 44,26 48,26" fill="#ffffff"/>
+  <polygon points="26,68 28,72 32,72 29,75 30,79 26,77 22,79 23,75 20,72 24,72" fill="#ffffff"/>
+  <polygon points="74,68 76,72 80,72 77,75 78,79 74,77 70,79 71,75 68,72 72,72" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,1346 @@
+/* ==========================================================================
+   PHILIPPINE FESTIVALS WEBSITE - MAIN STYLESHEET (style.css)
+   Course / Subject: Web Systems and Technologies (BSIT Final Project)
+   Author: BSIT Student
+   Description: Clean, modern, responsive CSS3 stylesheet using CSS variables,
+                Flexbox, CSS Grid, custom card components, tables, and galleries.
+                100% pure CSS (No external frameworks or JavaScript needed).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS VARIABLES (DESIGN TOKENS & COLOR PALETTE)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Philippine National & Fiesta Theme Colors */
+  --primary-blue: #0b2545;
+  --secondary-blue: #134074;
+  --royal-blue: #1d4ed8;
+  --ph-red: #ce1126;
+  --ph-red-hover: #b91c1c;
+  --ph-yellow: #fcd116;
+  --ph-yellow-gold: #f59e0b;
+  --festive-orange: #ea580c;
+  --festive-orange-light: #fff7ed;
+
+  /* Neutral & Layout Colors */
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-dark: #0f172a;
+  --bg-header: #0b2545;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --text-light: #f8fafc;
+  --border-color: #e2e8f0;
+  --border-light: #f1f5f9;
+
+  /* Festival Accent Colors */
+  --ati-accent: #d97706;
+  --ati-accent-dark: #92400e;
+  --ati-bg-light: #fffbeb;
+
+  --sinulog-accent: #dc2626;
+  --sinulog-accent-dark: #991b1b;
+  --sinulog-bg-light: #fef2f2;
+
+  --masskara-accent: #db2777;
+  --masskara-accent-dark: #9d174d;
+  --masskara-bg-light: #fdf2f8;
+
+  /* Typography & Sizing */
+  --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  
+  /* Shadows & Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL RESET & BASE STYLES
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--royal-blue);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--ph-red);
+}
+
+/* Accessible focus ring */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--ph-yellow);
+  outline-offset: 3px;
+}
+
+/* Main Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Section Spacing */
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-light {
+  background-color: #ffffff;
+}
+
+.section-muted {
+  background-color: var(--bg-main);
+}
+
+.section-dark {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+/* Section Header Typography */
+.section-header {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 3rem auto;
+}
+
+.section-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  background-color: var(--festive-orange-light);
+  color: var(--festive-orange);
+  border: 1px solid rgba(234, 88, 12, 0.2);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+
+.section-dark .section-title {
+  color: #ffffff;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.section-dark .section-subtitle {
+  color: #94a3b8;
+}
+
+/* --------------------------------------------------------------------------
+   3. HEADER & NAVIGATION BAR
+   -------------------------------------------------------------------------- */
+.site-header {
+  background-color: var(--bg-header);
+  border-bottom: 4px solid var(--ph-yellow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow-md);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+/* Brand / Logo */
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid var(--ph-yellow);
+  background: var(--bg-dark);
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+}
+
+.brand-subtitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ph-yellow);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* Navigation Links */
+.main-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.nav-link.active {
+  color: var(--primary-blue);
+  background-color: var(--ph-yellow);
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(252, 209, 22, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   4. HERO SECTIONS
+   -------------------------------------------------------------------------- */
+/* Home Hero */
+.hero-home {
+  background: linear-gradient(135deg, #0b2545 0%, #134074 45%, #1e3a8a 70%, #991b1b 100%);
+  color: #ffffff;
+  padding: 5rem 0 5.5rem 0;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-home::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(252, 209, 22, 0.18) 0%, transparent 40%),
+              radial-gradient(circle at 10% 80%, rgba(206, 17, 38, 0.25) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(252, 209, 22, 0.4);
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ph-yellow);
+  margin-bottom: 1.25rem;
+  backdrop-filter: blur(4px);
+}
+
+.hero-main-title {
+  font-family: var(--font-heading);
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-main-title span {
+  color: var(--ph-yellow);
+  background: linear-gradient(120deg, #fff176, #fcd116, #fbbf24);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #fef08a;
+  margin-bottom: 1.25rem;
+  line-height: 1.35;
+}
+
+.hero-description {
+  font-size: 1.05rem;
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-visual-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-xl);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+}
+
+.hero-visual-img {
+  width: 100%;
+  height: 240px;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-visual-caption {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ph-yellow);
+  letter-spacing: 0.5px;
+}
+
+/* Festival Page Generic Hero Banner */
+.festival-hero {
+  color: #ffffff;
+  padding: 4.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.festival-hero-ati {
+  background: linear-gradient(135deg, #1c1917 0%, #451a03 40%, #78350f 75%, #b45309 100%);
+  border-bottom: 5px solid var(--ati-accent);
+}
+
+.festival-hero-sinulog {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 35%, #7f1d1d 75%, #991b1b 100%);
+  border-bottom: 5px solid var(--sinulog-accent);
+}
+
+.festival-hero-masskara {
+  background: linear-gradient(135deg, #4a044e 0%, #701a75 35%, #831843 70%, #0e7490 100%);
+  border-bottom: 5px solid var(--masskara-accent);
+}
+
+.festival-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.festival-location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.festival-hero-title {
+  font-family: var(--font-heading);
+  font-size: 2.85rem;
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.festival-hero-tagline {
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-style: italic;
+  color: #fef08a;
+  margin-bottom: 1.25rem;
+  line-height: 1.4;
+}
+
+.festival-hero-intro {
+  font-size: 1.05rem;
+  color: #f1f5f9;
+  line-height: 1.65;
+}
+
+.festival-hero-image-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   5. BUTTONS & CALL-TO-ACTIONS
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  border: 2px solid transparent;
+  line-height: 1.2;
+}
+
+.btn-primary {
+  background-color: var(--ph-yellow);
+  color: var(--primary-blue);
+  box-shadow: 0 4px 12px rgba(252, 209, 22, 0.35);
+}
+
+.btn-primary:hover {
+  background-color: #fbbf24;
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(252, 209, 22, 0.5);
+}
+
+.btn-danger {
+  background-color: var(--ph-red);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: var(--ph-red-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(206, 17, 38, 0.4);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-card-ati {
+  background-color: var(--ati-accent);
+  color: #ffffff;
+}
+.btn-card-ati:hover {
+  background-color: var(--ati-accent-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);
+}
+
+.btn-card-sinulog {
+  background-color: var(--sinulog-accent);
+  color: #ffffff;
+}
+.btn-card-sinulog:hover {
+  background-color: var(--sinulog-accent-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+}
+
+.btn-card-masskara {
+  background-color: var(--masskara-accent);
+  color: #ffffff;
+}
+.btn-card-masskara:hover {
+  background-color: var(--masskara-accent-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   6. CARDS & GRID LAYOUTS
+   -------------------------------------------------------------------------- */
+/* Philippine Regional Island Groups Grid (Luzon, Visayas, Mindanao) */
+.island-groups-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  margin-top: 1rem;
+}
+
+.island-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.island-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.island-card-luzon::before {
+  background: linear-gradient(90deg, #1d4ed8, #60a5fa);
+}
+
+.island-card-visayas::before {
+  background: linear-gradient(90deg, #f59e0b, #ce1126);
+}
+
+.island-card-mindanao::before {
+  background: linear-gradient(90deg, #059669, #10b981);
+}
+
+.island-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-xl);
+  border-color: #cbd5e1;
+}
+
+.island-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1rem;
+  width: fit-content;
+}
+
+.island-badge-luzon {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid rgba(29, 78, 216, 0.2);
+}
+
+.island-badge-visayas {
+  background-color: #fffbeb;
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.island-badge-mindanao {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid rgba(5, 150, 105, 0.2);
+}
+
+.island-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  margin-bottom: 0.5rem;
+}
+
+.island-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.island-festival-list {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 1rem;
+}
+
+.island-festival-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: #334155;
+  padding: 0.2rem 0;
+}
+
+.island-festival-name {
+  font-weight: 700;
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+}
+
+.island-festival-loc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.island-featured-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--ph-yellow);
+  color: #0b2545;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  margin-left: 0.4rem;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+}
+
+/* Festival Explorer 3-Card Grid (Home Page) */
+.festival-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.festival-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.festival-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: #cbd5e1;
+}
+
+.festival-card-img-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: #0f172a;
+  aspect-ratio: 16 / 10;
+}
+
+.festival-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.festival-card:hover .festival-card-img {
+  transform: scale(1.05);
+}
+
+.card-location-tag {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+}
+
+.festival-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-festival-name {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  margin-bottom: 0.35rem;
+}
+
+.card-festival-schedule {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--festive-orange);
+  margin-bottom: 0.85rem;
+}
+
+.card-festival-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.card-festival-footer {
+  margin-top: auto;
+}
+
+/* Feature / Highlight Cards Grid (Festival Pages) */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.highlight-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.highlight-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+  border-color: #cbd5e1;
+}
+
+.highlight-img-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: #0f172a;
+  aspect-ratio: 16 / 10;
+}
+
+.highlight-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.highlight-card:hover .highlight-card-img {
+  transform: scale(1.06);
+}
+
+.highlight-body {
+  padding: 1.25rem 1.25rem 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.highlight-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 0.5rem;
+}
+
+.highlight-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   7. ABOUT CONTENT & ARTICLE SECTIONS
+   -------------------------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-text {
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  line-height: 1.75;
+}
+
+.about-text p {
+  margin-bottom: 1.25rem;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.about-highlight-box {
+  background-color: #ffffff;
+  border-left: 4px solid var(--ph-yellow-gold);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  box-shadow: var(--shadow-sm);
+  font-size: 0.98rem;
+  color: #334155;
+  background: linear-gradient(to right, #fffbeb, #ffffff);
+}
+
+.about-visual-box {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.about-visual-box img {
+  border-radius: var(--radius-md);
+  margin-bottom: 0.75rem;
+}
+
+.about-visual-caption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   8. FESTIVAL COMPARISON & INFORMATION TABLES
+   -------------------------------------------------------------------------- */
+.table-wrapper {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+/* Table Header */
+.custom-table thead {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+  color: #ffffff;
+}
+
+.custom-table th {
+  padding: 1.1rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 3px solid var(--ph-yellow);
+  white-space: nowrap;
+}
+
+/* Table Body Rows */
+.custom-table td {
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-dark);
+  vertical-align: middle;
+}
+
+.custom-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.custom-table tbody tr:hover {
+  background-color: #eff6ff;
+}
+
+.custom-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Table Pill Badges */
+.table-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.badge-ati {
+  background-color: var(--ati-bg-light);
+  color: var(--ati-accent-dark);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.badge-sinulog {
+  background-color: var(--sinulog-bg-light);
+  color: var(--sinulog-accent-dark);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.badge-masskara {
+  background-color: var(--masskara-bg-light);
+  color: var(--masskara-accent-dark);
+  border: 1px solid rgba(219, 39, 119, 0.3);
+}
+
+.table-festival-title {
+  font-weight: 700;
+  color: var(--primary-blue);
+  font-size: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. FESTIVAL GALLERIES (CSS GRID)
+   -------------------------------------------------------------------------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.75rem;
+}
+
+.gallery-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.gallery-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+  border-color: #cbd5e1;
+}
+
+.gallery-visual-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: #0f172a;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery-img-portrait {
+  object-position: center 15%;
+}
+
+.gallery-card:hover .gallery-img {
+  transform: scale(1.06);
+}
+
+.gallery-card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.gallery-item-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 0.35rem;
+}
+
+.gallery-item-caption {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   10. REFERENCES / SOURCES SECTION
+   -------------------------------------------------------------------------- */
+.references-section {
+  background-color: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  margin-top: 3rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.references-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.references-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.references-list {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.references-list li {
+  font-size: 0.9rem;
+  color: #334155;
+  padding-left: 1.5rem;
+  position: relative;
+  line-height: 1.5;
+}
+
+.references-list li::before {
+  content: "•";
+  color: var(--ph-yellow-gold);
+  font-weight: bold;
+  font-size: 1.2rem;
+  position: absolute;
+  left: 0.25rem;
+  top: -0.1rem;
+}
+
+.references-list a {
+  color: var(--royal-blue);
+  word-break: break-all;
+}
+
+.references-list a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   11. FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--bg-dark);
+  color: #cbd5e1;
+  border-top: 4px solid var(--ph-red);
+  margin-top: auto;
+  padding: 3.5rem 0 2rem 0;
+  font-size: 0.95rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer-brand-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.footer-brand-desc {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.student-project-badge {
+  display: inline-block;
+  background-color: rgba(252, 209, 22, 0.15);
+  border: 1px solid rgba(252, 209, 22, 0.3);
+  color: var(--ph-yellow);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.5px;
+}
+
+.footer-col-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1.15rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.footer-col-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  background-color: var(--ph-yellow);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-links a {
+  color: #94a3b8;
+  transition: color var(--transition-fast);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--ph-yellow);
+  padding-left: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.footer-bottom p {
+  margin-bottom: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. RESPONSIVE MEDIA QUERIES
+   -------------------------------------------------------------------------- */
+/* Tablet & Medium Screens (max-width: 992px) */
+@media (max-width: 992px) {
+  .hero-grid, .about-grid, .festival-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-home {
+    padding: 3.5rem 0;
+    text-align: center;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .island-groups-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .festival-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid, .gallery-grid-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Small Screens & Mobile Phones (max-width: 680px) */
+@media (max-width: 680px) {
+  .header-container {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  .nav-link {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.88rem;
+  }
+
+  .hero-main-title {
+    font-size: 2.25rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+  }
+
+  .festival-hero-title {
+    font-size: 2.1rem;
+  }
+
+  .section {
+    padding: 3rem 0;
+  }
+
+  .section-title {
+    font-size: 1.85rem;
+  }
+
+  .island-groups-grid,
+  .festival-cards-grid,
+  .gallery-grid,
+  .gallery-grid-6,
+  .highlights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .custom-table th, .custom-table td {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.85rem;
+  }
+}
